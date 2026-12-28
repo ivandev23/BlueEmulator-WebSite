@@ -81,7 +81,10 @@ export function Header() {
                 <ExternalLinkIcon width={14} height={14} />
               </a>
 
-              <a href="#descargas" className="btn btn-primary btn-pill btn-compact">
+              <a
+                href="#descargas"
+                className="btn btn-primary btn-pill btn-compact header-download-btn"
+              >
                 <DownloadIcon width={16} height={16} />
                 <span>Descargar</span>
               </a>

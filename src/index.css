@@ -1804,13 +1804,34 @@ section[id] {
     bottom: 12px;
   }
 
+  .site-header-pill {
+    padding: 0 0.42rem 0 0.78rem;
+  }
+
+  .header-inner {
+    min-height: 56px;
+    gap: 0.75rem;
+  }
+
+  .brand-link {
+    min-width: 0;
+  }
+
   .header-nav,
-  .header-doc-link {
+  .header-doc-link,
+  .header-download-btn {
     display: none;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    gap: 0;
+    flex-shrink: 0;
   }
 
   .mobile-menu-btn {
     display: inline-flex;
+    flex-shrink: 0;
   }
 
   .hero-section {
@@ -1845,12 +1866,12 @@ section[id] {
 
 @media (max-width: 540px) {
   .site-header-pill {
-    padding: 0 0.55rem 0 0.65rem;
+    padding: 0 0.36rem 0 0.68rem;
   }
 
   .header-inner {
-    min-height: 56px;
-    gap: 0.75rem;
+    min-height: 54px;
+    gap: 0.5rem;
   }
 
   .brand-version {
