@@ -19,6 +19,11 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
       return
     }
 
+    const isMobile =
+      typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches
+    const effectiveThreshold = isMobile ? Math.min(threshold, 0.06) : threshold
+    const effectiveMargin = isMobile ? '0px 0px -36px 0px' : rootMargin
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -29,7 +34,7 @@ export function useInView<T extends HTMLElement = HTMLDivElement>({
           }
         }
       },
-      { threshold, rootMargin },
+      { threshold: effectiveThreshold, rootMargin: effectiveMargin },
     )
 
     observer.observe(node)

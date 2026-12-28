@@ -124,14 +124,28 @@ export function HeroSnowfall() {
         return
       }
       const rect = parent.getBoundingClientRect()
-      width = Math.max(1, Math.floor(rect.width))
-      height = Math.max(1, Math.floor(rect.height))
+      const nextWidth = Math.max(1, Math.floor(rect.width))
+      const nextHeight = Math.max(1, Math.floor(rect.height))
+      const isMobile = nextWidth <= 760
+
+      // Evita reiniciar partículas en móviles cuando solo cambia levemente la barra de direcciones
+      if (isMobile && width === nextWidth && height > 0 && Math.abs(nextHeight - height) < 110) {
+        return
+      }
+
+      const shouldReseed = particles.length === 0 || Math.abs(nextWidth - width) > 4 || !isMobile
+      width = nextWidth
+      height = nextHeight
 
       canvas.width = width
       canvas.height = height
 
-      const targetCount = Math.min(34, Math.max(16, Math.round((width * height) / 42000)))
-      particles = Array.from({ length: targetCount }, () => createParticle(width, height, true))
+      if (shouldReseed) {
+        const targetCount = isMobile
+          ? Math.min(16, Math.max(10, Math.round((width * height) / 36000)))
+          : Math.min(34, Math.max(16, Math.round((width * height) / 42000)))
+        particles = Array.from({ length: targetCount }, () => createParticle(width, height, true))
+      }
     }
 
     const drawParticles = () => {

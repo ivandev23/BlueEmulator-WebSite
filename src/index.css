@@ -526,6 +526,7 @@ section[id] {
 .hero-backdrop {
   position: absolute;
   inset: 0;
+  background-image: url('./assets/splash_bg.png');
   background-size: cover;
   background-position: center center;
   opacity: 0.54;
@@ -1031,6 +1032,7 @@ section[id] {
 .downloads-backdrop {
   position: absolute;
   inset: 0;
+  background-image: url('./assets/splash_bg.png');
   background-size: cover;
   background-position: center center;
   opacity: 0.34;
@@ -1629,6 +1631,10 @@ section[id] {
 }
 
 @media (max-width: 860px) {
+  .page-shell {
+    overflow-x: clip;
+  }
+
   .download-cards {
     grid-template-columns: minmax(0, 392px);
   }
@@ -1642,6 +1648,27 @@ section[id] {
 @media (max-width: 760px) {
   .site-header {
     top: 10px;
+  }
+
+  .site-header-pill,
+  .mobile-drawer {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hero-backdrop,
+  .downloads-backdrop {
+    background-image: url('./assets/splash_bg.webp');
+  }
+
+  .reveal-slot {
+    transition-duration: 0.78s;
+  }
+
+  .reveal-up,
+  .reveal-left,
+  .reveal-right {
+    transform: translate3d(0, 22px, 0);
   }
 
   .ambient-sound-anchor {
@@ -1669,6 +1696,22 @@ section[id] {
 
   .download-card {
     min-height: 0;
+  }
+
+  .site-footer {
+    padding-bottom: 4.75rem;
+  }
+}
+
+@media (hover: none) {
+  .btn::before {
+    display: none;
+  }
+
+  .btn:hover,
+  .brand-link:hover,
+  .ambient-sound-btn:hover {
+    transform: none;
   }
 }
 

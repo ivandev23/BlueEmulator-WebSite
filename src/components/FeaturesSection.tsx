@@ -1,18 +1,43 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { RECOMMENDATION_FEATURES } from '../data/emulator.ts'
 import { useInView } from '../hooks/useInView.ts'
 import { ArrowRightIcon, SnowflakeIcon } from './Icons.tsx'
 
 export function FeaturesSection() {
+  const sectionRef = useRef<HTMLElement | null>(null)
   const headerReveal = useInView<HTMLElement>({ threshold: 0.28, rootMargin: '0px 0px -100px 0px' })
   const gridReveal = useInView<HTMLDivElement>({ threshold: 0.18, rootMargin: '0px 0px -120px 0px' })
   const inspectorReveal = useInView<HTMLElement>({ threshold: 0.22, rootMargin: '0px 0px -120px 0px' })
 
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [sectionInView, setSectionInView] = useState(true)
+
+  const isMobileViewport =
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches
 
   useEffect(() => {
-    if (isPaused) {
+    const sectionNode = sectionRef.current
+    if (!sectionNode || !isMobileViewport || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry) {
+          setSectionInView(entry.isIntersecting)
+        }
+      },
+      { threshold: 0 },
+    )
+
+    observer.observe(sectionNode)
+    return () => observer.disconnect()
+  }, [isMobileViewport])
+
+  useEffect(() => {
+    if (isPaused || (isMobileViewport && !sectionInView)) {
       return
     }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -25,13 +50,14 @@ export function FeaturesSection() {
     }, 4400)
 
     return () => window.clearInterval(timer)
-  }, [isPaused])
+  }, [isPaused, isMobileViewport, sectionInView])
 
   const activeFeature = RECOMMENDATION_FEATURES[activeIndex]
 
   return (
     <section
       id="ventajas"
+      ref={sectionRef}
       className="section section-surface"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -64,7 +90,9 @@ export function FeaturesSection() {
               return (
                 <div
                   key={item.id}
-                  style={{ transitionDelay: `${index * 135}ms` }}
+                  style={{
+                    transitionDelay: `${isMobileViewport ? Math.min(index * 45, 135) : index * 135}ms`,
+                  }}
                   className={`reveal-slot reveal-up feature-reveal-cell ${
                     gridReveal.inView ? 'is-visible' : ''
                   }`}
@@ -94,7 +122,7 @@ export function FeaturesSection() {
 
           <aside
             ref={inspectorReveal.ref}
-            style={{ transitionDelay: '320ms' }}
+            style={{ transitionDelay: isMobileViewport ? '90ms' : '320ms' }}
             className={`linked-inspector reveal-slot reveal-right ${
               inspectorReveal.inView ? 'is-visible' : ''
             }`}

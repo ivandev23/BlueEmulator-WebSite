@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import splashBg from '../assets/splash_bg.png'
 import {
   detectClientPlatform,
   EXTERNAL_LINKS,
@@ -59,11 +58,7 @@ export function DownloadSection() {
 
   return (
     <section id="descargas" className="section downloads-section">
-      <div
-        className="downloads-backdrop"
-        style={{ backgroundImage: `url(${splashBg})` }}
-        aria-hidden="true"
-      />
+      <div className="downloads-backdrop" aria-hidden="true" />
       <div className="downloads-scrim" aria-hidden="true" />
       <HeroSnowfall />
 

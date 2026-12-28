@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import splashBg from '../assets/splash_bg.png'
 import {
   detectClientPlatform,
   PLATFORM_RELEASES,
@@ -23,11 +22,7 @@ export function Hero() {
 
   return (
     <section id="inicio" className="hero-section">
-      <div
-        className="hero-backdrop"
-        style={{ backgroundImage: `url(${splashBg})` }}
-        aria-hidden="true"
-      />
+      <div className="hero-backdrop" aria-hidden="true" />
       <div className="hero-scrim" aria-hidden="true" />
       <HeroSnowfall />
 

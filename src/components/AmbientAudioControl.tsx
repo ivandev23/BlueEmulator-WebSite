@@ -80,7 +80,9 @@ export function AmbientAudioControl() {
   useEffect(() => {
     const audio = new Audio(ambientMusicUrl)
     audio.loop = true
-    audio.preload = 'auto'
+    audio.preload = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
+      ? 'none'
+      : 'auto'
     audio.volume = 0
     audioRef.current = audio
 
