@@ -1,17 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import brandIcon from '../assets/icon.png'
 import { EXTERNAL_LINKS, RELEASE_VERSION } from '../data/emulator.ts'
-import { CloseIcon, DownloadIcon, ExternalLinkIcon, MenuIcon } from './Icons.tsx'
+import { ArrowRightIcon, DownloadIcon, ExternalLinkIcon } from './Icons.tsx'
 
 const NAV_LINKS = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#ventajas', label: 'Por qué elegirlo' },
-  { href: '#descargas', label: 'Descargas' },
+  { href: '#inicio', label: 'Inicio', hint: 'Presentación y descargas rápidas' },
+  { href: '#ventajas', label: 'Por qué elegirlo', hint: 'Arquitectura y funciones clave' },
+  { href: '#descargas', label: 'Descargas', hint: 'Windows .exe/.zip y Linux .deb/.AppImage' },
 ] as const
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const headerRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     const updateScroll = () => {
@@ -22,10 +23,32 @@ export function Header() {
     return () => window.removeEventListener('scroll', updateScroll)
   }, [])
 
+  useEffect(() => {
+    if (!mobileOpen) {
+      return
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+      }
+    }
+    const handlePointerDown = (event: PointerEvent) => {
+      if (headerRef.current && event.target instanceof Node && !headerRef.current.contains(event.target)) {
+        setMobileOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('pointerdown', handlePointerDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('pointerdown', handlePointerDown)
+    }
+  }, [mobileOpen])
+
   const closeMenu = () => setMobileOpen(false)
 
   return (
-    <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
+    <header ref={headerRef} className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
       <div className="container">
         <div className="site-header-pill">
           <div className="header-inner">
@@ -65,44 +88,66 @@ export function Header() {
 
               <button
                 type="button"
-                className="mobile-menu-btn"
+                className={mobileOpen ? 'mobile-menu-btn is-open' : 'mobile-menu-btn'}
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation"
                 aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
                 onClick={() => setMobileOpen((open) => !open)}
               >
-                {mobileOpen ? <CloseIcon width={20} height={20} /> : <MenuIcon width={20} height={20} />}
+                <span className="hamburger-lines" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
               </button>
             </div>
           </div>
         </div>
 
-        {mobileOpen ? (
-          <div id="mobile-navigation" className="mobile-drawer">
-            <div className="mobile-drawer-inner">
-              {NAV_LINKS.map((item) => (
+        <div
+          id="mobile-navigation"
+          className={mobileOpen ? 'mobile-drawer is-open' : 'mobile-drawer'}
+          aria-hidden={!mobileOpen}
+        >
+          <div className="mobile-drawer-collapse">
+            <div className="mobile-drawer-panel">
+              <div className="mobile-drawer-inner">
+                {NAV_LINKS.map((item, idx) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    tabIndex={mobileOpen ? 0 : -1}
+                    style={{ transitionDelay: mobileOpen ? `${70 + idx * 55}ms` : '0ms' }}
+                    className="mobile-nav-link"
+                    onClick={closeMenu}
+                  >
+                    <span className="mobile-nav-copy">
+                      <strong>{item.label}</strong>
+                      <small>{item.hint}</small>
+                    </span>
+                    <ArrowRightIcon width={15} height={15} className="mobile-nav-arrow" />
+                  </a>
+                ))}
+
                 <a
-                  key={item.href}
-                  href={item.href}
-                  className="mobile-nav-link"
+                  href={EXTERNAL_LINKS.docs}
+                  target="_blank"
+                  rel="noreferrer"
+                  tabIndex={mobileOpen ? 0 : -1}
+                  style={{ transitionDelay: mobileOpen ? `${70 + NAV_LINKS.length * 55}ms` : '0ms' }}
+                  className="mobile-nav-link is-external"
                   onClick={closeMenu}
                 >
-                  {item.label}
+                  <span className="mobile-nav-copy">
+                    <strong>Documentación oficial</strong>
+                    <small>Guía técnica y compatibilidad PSP</small>
+                  </span>
+                  <ExternalLinkIcon width={15} height={15} className="mobile-nav-arrow" />
                 </a>
-              ))}
-              <a
-                href={EXTERNAL_LINKS.docs}
-                target="_blank"
-                rel="noreferrer"
-                className="mobile-nav-link"
-                onClick={closeMenu}
-              >
-                Documentación oficial
-                <ExternalLinkIcon width={14} height={14} />
-              </a>
+              </div>
             </div>
           </div>
-        ) : null}
+        </div>
       </div>
     </header>
   )

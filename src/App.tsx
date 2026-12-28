@@ -7,16 +7,18 @@ import { Hero } from './components/Hero.tsx'
 
 export function App() {
   return (
-    <div className="page-shell">
+    <>
       <Header />
-      <main>
-        <Hero />
-        <FeaturesSection />
-        <DownloadSection />
-      </main>
-      <Footer />
+      <div className="page-shell">
+        <main>
+          <Hero />
+          <FeaturesSection />
+          <DownloadSection />
+        </main>
+        <Footer />
+      </div>
       <AmbientAudioControl />
-    </div>
+    </>
   )
 }
 
