@@ -33,7 +33,7 @@ export interface FeatureItem {
   metricValue: string
 }
 
-export const RELEASE_VERSION = 'v1.0.0'
+export const RELEASE_VERSION = 'v1.0.2'
 
 export const CREATOR_PROFILE = {
   name: 'Ivan Mejia',
@@ -44,7 +44,7 @@ export const CREATOR_PROFILE = {
 
 export const EXTERNAL_LINKS = {
   githubRepo: 'https://github.com/ivandev23/BlueEmulator',
-  githubRelease: 'https://github.com/ivandev23/BlueEmulator/releases/tag/v1.0.0',
+  githubRelease: 'https://github.com/ivandev23/BlueEmulator/releases/tag/v1.0.2',
   docs: 'https://ivandev23.github.io/BlueEmulator/',
 } as const
 
@@ -57,40 +57,48 @@ export const PLATFORM_RELEASES: Record<PlatformId, PlatformRelease> = {
     primaryDownload: {
       id: 'win-setup',
       label: 'Descargar instalador .exe',
-      fileName: 'BlueEmulator-1.0.0-win64-setup.exe',
+      fileName: 'BlueEmulator-1.0.2-win64-setup.exe',
       sizeLabel: '19.7 MB',
-      url: 'https://github.com/ivandev23/BlueEmulator/releases/download/v1.0.0/BlueEmulator-1.0.0-win64-setup.exe',
-      sha256: 'ac7259f07484dbc1873f6c867250a5a3d729efe17ea72e89a100aa36efd505f0',
+      url: 'https://github.com/ivandev23/BlueEmulator/releases/download/v1.0.2/BlueEmulator-1.0.2-win64-setup.exe',
+      sha256: 'b2122fdb6983ff1f0feef03f4abc39c1e3a8d6c016c7080780ce5e7ad06ecce7',
       primary: true,
     },
     secondaryDownload: {
       id: 'win-portable',
       label: 'Edición portable .zip',
-      fileName: 'BlueEmulator-1.0.0-win64-portable.zip',
+      fileName: 'BlueEmulator-1.0.2-win64-portable.zip',
       sizeLabel: '24.1 MB',
-      url: 'https://github.com/ivandev23/BlueEmulator/releases/download/v1.0.0/BlueEmulator-1.0.0-win64-portable.zip',
-      sha256: '763b5bb95c1bf0dfc9ee4809c6f11a543a989f4fa37294a4c5ebb910e347063f',
+      url: 'https://github.com/ivandev23/BlueEmulator/releases/download/v1.0.2/BlueEmulator-1.0.2-win64-portable.zip',
+      sha256: '704497fbfdd239cfcfdb1b1da7c4b6a44be9d0970643940ad9f0dbdbf2ad5324',
     },
     installNote:
       'Ejecuta el instalador para crear el acceso directo en el menú Inicio, o descomprime el ZIP portable en cualquier carpeta sin instalación.',
   },
   linux: {
     id: 'linux',
-    title: 'Linux (amd64 .deb)',
-    subtitle: 'Paquete oficial para Ubuntu, Debian y derivados',
-    requirements: 'Ubuntu 22.04+ / Debian 12+ x86_64 · SDL2 + OpenGL',
+    title: 'Linux (64 bits)',
+    subtitle: 'Paquete .deb para Debian/Ubuntu o .AppImage universal',
+    requirements: 'Ubuntu / Debian .deb o AppImage x86_64 · OpenGL',
     primaryDownload: {
       id: 'linux-deb',
       label: 'Descargar paquete .deb',
-      fileName: 'blue-emulator_1.0.0_amd64.deb',
+      fileName: 'blue-emulator_1.0.2_amd64.deb',
       sizeLabel: '20.9 MB',
-      url: 'https://github.com/ivandev23/BlueEmulator/releases/download/v1.0.0/blue-emulator_1.0.0_amd64.deb',
-      sha256: 'b051eb2ecff57f86d76c1b69d592f326fbfe49948ea748af3989b0d8853a80e7',
+      url: 'https://github.com/ivandev23/BlueEmulator/releases/download/v1.0.2/blue-emulator_1.0.2_amd64.deb',
+      sha256: '05093a0a76c46bb157109dc7989adc1f4d36221db707c22dc959b91205afe774',
       primary: true,
     },
-    installCommand: 'sudo apt install ./blue-emulator_1.0.0_amd64.deb',
+    secondaryDownload: {
+      id: 'linux-appimage',
+      label: 'Paquete universal .AppImage',
+      fileName: 'BlueEmulator-1.0.2-x86_64.AppImage',
+      sizeLabel: '37.6 MB',
+      url: 'https://github.com/ivandev23/BlueEmulator/releases/download/v1.0.2/BlueEmulator-1.0.2-x86_64.AppImage',
+      sha256: 'ab87b979a39fd3685f3b4dfde8131874cb89d192157512b6a6f9738ff2421605',
+    },
+    installCommand: 'sudo apt install ./blue-emulator_1.0.2_amd64.deb',
     installNote:
-      'Registra automáticamente el binario blue-emulator, la entrada de escritorio .desktop y el icono oficial en tu sistema.',
+      'Instala el .deb con apt o da permisos de ejecución al .AppImage con glibc incluida en cualquier distro x86_64.',
   },
 }
 
@@ -165,11 +173,11 @@ export const RECOMMENDATION_FEATURES: readonly FeatureItem[] = [
     tag: 'NATIVO',
     title: 'Paquetes oficiales listos para instalar',
     description:
-      'Distribuciones compiladas en .exe, .zip portable para Windows y .deb para Debian/Ubuntu.',
+      'Distribuciones compiladas en .exe, .zip portable para Windows y .deb o .AppImage para Linux.',
     detailHeading: 'Cero dependencias manuales',
     detailCopy:
       'Todo el entorno gráfico, fuentes y recursos van empacados dentro de cada artefacto de lanzamiento. Descarga el paquete de tu sistema, abre tu primer archivo de juego y empieza a jugar de inmediato.',
-    pipeline: ['Release v1.0.0', 'Setup .exe / .deb', 'Listo para jugar'],
+    pipeline: ['Release v1.0.2', 'Win64 .exe / .zip', 'Linux .deb / AppImage'],
     metricLabel: 'Plataformas',
     metricValue: 'Win64 · Linux amd64',
   },

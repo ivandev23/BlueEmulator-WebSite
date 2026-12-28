@@ -112,7 +112,17 @@ export function Hero() {
                 </span>
                 <DownloadIcon width={16} height={16} className="hero-btn-arrow" />
               </a>
-              <span className="hero-alt-note">Ubuntu, Debian y derivados amd64</span>
+              {linuxRelease.secondaryDownload ? (
+                <a
+                  href={linuxRelease.secondaryDownload.url}
+                  className="hero-alt-link"
+                  download={linuxRelease.secondaryDownload.fileName}
+                >
+                  O versión universal .AppImage ({linuxRelease.secondaryDownload.sizeLabel})
+                </a>
+              ) : (
+                <span className="hero-alt-note">Ubuntu, Debian y derivados amd64</span>
+              )}
             </div>
           </div>
 

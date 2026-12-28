@@ -42,6 +42,7 @@ function shortArtifactTag(fileName: string): string {
   if (fileName.includes('setup')) return 'setup.exe'
   if (fileName.includes('portable')) return 'portable.zip'
   if (fileName.endsWith('.deb')) return 'amd64.deb'
+  if (fileName.endsWith('.AppImage')) return 'x86_64.AppImage'
   return fileName
 }
 
